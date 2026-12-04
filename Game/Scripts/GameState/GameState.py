@@ -8,7 +8,7 @@ import pygame
 
 class GameState:
     def __init__(self):
-        self.screen = pygame.display.set_mode((1440, 900))
+        self.screen = pygame.display.set_mode((1440, 900), pygame.FULLSCREEN | pygame.SCALED)
 
         self.currentScreenName = "StartMenu"
 

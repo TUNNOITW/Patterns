@@ -7,13 +7,6 @@ from Game.Scripts.GameState.Render.Render import Render
 from Game.Scripts.GameState.Handlers.Handler import Handler
 
 
-"""
-При использовнии движка pygame, есть такая параша - Исменение размера текста, приложений и других элементов, из-за этого 
-окно Pygame может быть куда меньше, чем надо => игрок не видит половину окна игры, так что включаем 100% изменение, т.к. 
-я хер знает, как это исправить
-"""
-
-
 class Game:
     def __init__(self):
         self.clock = pygame.time.Clock()

@@ -1,4 +1,5 @@
 import pygame
+from pygame.constants import K_F4
 
 from Game.Scripts.GameState.Handlers.CreateNewGameMenuHandler import CreateNewGameMenuHandler
 from Game.Scripts.GameState.Handlers.StartMenuHandler import StartMenuHandler
@@ -16,6 +17,13 @@ class Handler:
 
     def Handle(self, mouseCords, mouseButtonsPressed, keyboardButtonsPressed,
                buttonsRectDict, saveData, inputData, CurrentScreenName, ScreenNameSetter):
+
+        try:
+            if keyboardButtonsPressed[pygame.K_ESCAPE]:
+                exit()
+        except IndexError:
+            pass
+
         if CurrentScreenName == "StartMenu":
             self.StartMenuHandler.Handle(mouseCords=mouseCords, mouseButtonsPressed=mouseButtonsPressed,
                                          buttonsRectDict=buttonsRectDict, ScreenNameSetter=ScreenNameSetter)

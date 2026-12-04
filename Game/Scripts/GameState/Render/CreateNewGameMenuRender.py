@@ -81,37 +81,47 @@ class CreateNewGameMenuRender(RenderABC):
 
 
         #EnemyCoefSegmentControl
-        foodCoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (200, 525, 1000, 150), 10)
+        foodCoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (200, 500, 1000, 150), 10)
 
         text = font.render(f"0.5", True, (225, 225, 225))
-        enemy0_5CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (200, 525, 200, 150), 10)
+        enemy0_5CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (200, 500, 200, 150), 10)
         if mouseRect.colliderect(enemy0_5CoefSegmentControlRect) or saveData["enemyCoef"] == 0.5:
-            enemy0_5CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (200, 525, 200, 150), 10)
-        screen.blit(text, (235, 525))
+            enemy0_5CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (200, 500, 200, 150), 10)
+        screen.blit(text, (235, 500))
 
         text = font.render(f"0.75", True, (225, 225, 225))
-        enemy0_75CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (400, 525, 200, 150), 10)
+        enemy0_75CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (400, 500, 200, 150), 10)
         if mouseRect.colliderect(enemy0_75CoefSegmentControlRect) or saveData["enemyCoef"] == 0.75:
-            enemy0_75CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (400, 525, 200, 150), 10)
-        screen.blit(text, (410, 525))
+            enemy0_75CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (400, 500, 200, 150), 10)
+        screen.blit(text, (410, 500))
 
         text = font.render(f"1", True, (225, 225, 225))
-        enemy1CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (600, 525, 200, 150), 10)
+        enemy1CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (600, 500, 200, 150), 10)
         if mouseRect.colliderect(enemy1CoefSegmentControlRect) or saveData["enemyCoef"] == 1:
-            enemy1CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (600, 525, 200, 150), 10)
-        screen.blit(text, (670, 525))
+            enemy1CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (600, 500, 200, 150), 10)
+        screen.blit(text, (670, 500))
 
         text = font.render(f"1.25", True, (225, 225, 225))
-        enemy1_25CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (800, 525, 200, 150), 10)
+        enemy1_25CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (800, 500, 200, 150), 10)
         if mouseRect.colliderect(enemy1_25CoefSegmentControlRect) or saveData["enemyCoef"] == 1.25:
-            enemy1_25CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (800, 525, 200, 150), 10)
-        screen.blit(text, (810, 525))
+            enemy1_25CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (800, 500, 200, 150), 10)
+        screen.blit(text, (810, 500))
 
         text = font.render(f"2", True, (225, 225, 225))
-        enemy2CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (1000, 525, 200, 150), 10)
+        enemy2CoefSegmentControlRect = pygame.draw.rect(screen, (255, 255, 255), (1000, 500, 200, 150), 10)
         if mouseRect.colliderect(enemy2CoefSegmentControlRect) or saveData["enemyCoef"] == 2:
-            enemy2CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (1000, 525, 200, 150), 10)
-        screen.blit(text, (1070, 525))
+            enemy2CoefSegmentControlRect = pygame.draw.rect(screen, (170, 170, 170), (1000, 500, 200, 150), 10)
+        screen.blit(text, (1070, 500))
+
+
+        #CreateNewSaveButon
+        text = font.render(f"CREATE!", True, (225, 225, 225))
+        pygame.draw.rect(screen, (255, 70, 70), (400, 725, 600, 150),)
+        CreateNewSaveButonRect = pygame.draw.rect(screen, (255, 255, 255), (400, 725, 600, 150), 10)
+        if mouseRect.colliderect(CreateNewSaveButonRect):
+            CreateNewSaveButonRect = pygame.draw.rect(screen, (170, 170, 170), (400, 725, 600, 150), 10)
+            text = font.render(f"CREATE!", True, (170, 170, 170))
+        screen.blit(text, (500, 735))
 
         ButtonsRectDict = {
             "saveNameInputRect": saveNameInputRect,
@@ -127,6 +137,8 @@ class CreateNewGameMenuRender(RenderABC):
             "enemy1CoefSegmentControlRect": enemy1CoefSegmentControlRect,
             "enemy1_25CoefSegmentControlRect": enemy1_25CoefSegmentControlRect,
             "enemy2CoefSegmentControlRect": enemy2CoefSegmentControlRect,
+
+            "CreateNewSaveButonRect": CreateNewSaveButonRect,
         }
 
         return ButtonsRectDict
